@@ -389,7 +389,8 @@ const gv = document.createElement('div'); gv.className = 'gv'; lens.appendChild(
 const mag = cloneRow(); gv.appendChild(mag);
 const still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 const L = {x: 0, v: 0, tx: 0, s: 1, sv: 0, ts: 1, down: false, run: false, last: 0, started: false, sx0: 0};
-const geo = () => { const r = track.getBoundingClientRect(); const w = r.width / tabs.length; return {r, w, lw: Math.max(40, w - 10), h: r.height - 10}; };
+/* layout sizes (offsetWidth) ignore the bar's press-swell transform, so the lens always lands centred */
+const geo = () => { const r = {width: track.offsetWidth, height: track.offsetHeight}; const w = r.width / tabs.length; return {r, w, lw: Math.max(40, w - 10), h: r.height - 10}; };
 const centerOf = v => { const g = geo(); const i = Math.max(0, tabs.findIndex(b => b.dataset.v === v)); return g.w * i + g.w / 2; };
 /* Refraction: a displacement map shaped like the capsule bends the copy of the tab icons near the
    lens rim (like the edge of real glass); red, green and blue are bent by slightly different amounts,
@@ -469,7 +470,7 @@ function lensTo(v) {
   if (!L.started) { L.started = true; L.x = L.tx; paint(); return; }
   if (!L.down) kick();
 }
-const relX = e => e.clientX - track.getBoundingClientRect().left;
+const relX = e => { const b = track.getBoundingClientRect(); return (e.clientX - b.left) * (track.offsetWidth / (b.width || 1)); };
 const clampX = x => { const g = geo(); return Math.max(g.w / 2 - 6, Math.min(g.r.width - g.w / 2 + 6, x)); };
 bar.addEventListener('pointerdown', e => {
   if (e.button > 0) return;
