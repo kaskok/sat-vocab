@@ -39,7 +39,7 @@ button{font:inherit;cursor:pointer;color:inherit}
 background:var(--glass);-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);
 border:1px solid var(--edge);box-shadow:inset 0 1px 0 var(--edge),inset 0 -1px 1px rgba(255,255,255,.08),0 8px 28px var(--shade)}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.glass,.card,.tabs,.list,details.real{background:light-dark(rgba(255,255,255,.9),rgba(24,28,52,.92))}}
-.wrap{max-width:720px;margin:0 auto;padding:max(18px,env(safe-area-inset-top,0px)) max(16px,4vw) 48px}
+.wrap{max-width:720px;margin:0 auto;padding:calc(env(safe-area-inset-top,0px) + 22px) max(16px,4vw) 48px}
 header{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px 16px}
 h1{font:800 clamp(32px,6.4vw,42px)/1.05 ui-rounded,system-ui,-apple-system,Inter,sans-serif;letter-spacing:-.025em;margin:0}
 .sub{margin:4px 0 0;color:var(--mut);font-size:14px}
